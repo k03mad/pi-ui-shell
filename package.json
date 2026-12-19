@@ -1,6 +1,6 @@
 {
   "name": "@k03mad/pi-ui-shell",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Show a short description above Bash and PowerShell commands in Pi",
   "keywords": [
     "bash",
