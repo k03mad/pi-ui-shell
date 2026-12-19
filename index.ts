@@ -6,7 +6,7 @@ import {
   Spacer,
   stripTerminalSequences,
   Text,
-  TruncatedText,
+  truncateToWidth,
 } from '@earendil-works/pi-tui';
 
 const isShell = (name: string): boolean => name === 'bash' || name === 'powershell';
@@ -77,8 +77,24 @@ export default (pi: ExtensionAPI): void => {
         }
 
         const result = new LabeledCall();
-        const title = theme.fg('muted', theme.italic(`# ${label}`));
-        result.addChild(ctx.expanded ? new Text(title, 0, 0) : new TruncatedText(title));
+        const title = `# ${label}`;
+        const style = (text: string): string => theme.style(text, {fg: 'muted', italic: true});
+
+        if (ctx.expanded) {
+          result.addChild(new Text(style(title), 0, 0));
+        } else {
+          result.addChild({
+            invalidate() {
+              // no cached state
+            },
+            render(width) {
+              // strip the ellipsis resets so the tool background stays intact
+              const line = truncateToWidth(title, width, '…');
+              return [style(stripTerminalSequences(line))];
+            },
+          });
+        }
+
         result.addChild(new Spacer(1));
         result.addChild(command);
         return result;

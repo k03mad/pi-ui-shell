@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.3]
+
+### Fixed
+
+- Truncated command labels now end with a single `…` that preserves the text style and the tool’s background color.
+
 ## [0.1.2]
 
 ### Changed
