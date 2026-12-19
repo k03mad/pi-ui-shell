@@ -13,8 +13,7 @@ const isShell = (name: string): boolean => name === 'bash' || name === 'powershe
 
 const field = {
   type: 'string',
-  description:
-    "Provide a concise description of the command’s purpose in the user's language. Omit it when the command is self-explanatory.",
+  description: "Brief purpose in the user's language. Omit if obvious.",
 };
 
 class LabeledCall extends Container {}
