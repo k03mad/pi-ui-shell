@@ -17,4 +17,4 @@ Show a short description above Bash and PowerShell commands in [Pi](https://pi.d
 pi install npm:@k03mad/pi-ui-shell
 ```
 
-The model can include a description in your language with the command. No extra model request is needed. Press `Ctrl+O` to expand long descriptions and command output.
+The model can include a description in your language with the command. No extra model request is needed. Press `Ctrl+O` to expand command output.

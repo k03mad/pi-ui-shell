@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.5]
+
+### Changed
+
+- Long command descriptions now wrap instead of being cut off. Continuation lines align with the text after `# `.
+
 ## [0.1.4]
 
 ### Changed

@@ -5,8 +5,7 @@ import {
   replaceControlCharacters,
   Spacer,
   stripTerminalSequences,
-  Text,
-  truncateToWidth,
+  wrapTextWithAnsi,
 } from '@earendil-works/pi-tui';
 
 const isShell = (name: string): boolean => name === 'bash' || name === 'powershell';
@@ -77,23 +76,24 @@ export default (pi: ExtensionAPI): void => {
         }
 
         const result = new LabeledCall();
-        const title = `# ${label}`;
         const style = (text: string): string => theme.style(text, {fg: 'muted', italic: true});
 
-        if (ctx.expanded) {
-          result.addChild(new Text(style(title), 0, 0));
-        } else {
-          result.addChild({
-            invalidate() {
-              // no cached state
-            },
-            render(width) {
-              // strip the ellipsis resets so the tool background stays intact
-              const line = truncateToWidth(title, width, '…');
-              return [style(stripTerminalSequences(line))];
-            },
-          });
-        }
+        result.addChild({
+          invalidate() {
+            // no cached state
+          },
+          render(width) {
+            if (width < 4) {
+              return width < 2
+                ? []
+                : wrapTextWithAnsi(`# ${label}`, width).map(line => style(line));
+            }
+
+            return wrapTextWithAnsi(label, width - 2).map((line, index) =>
+              style(`${index === 0 ? '# ' : '  '}${line}`),
+            );
+          },
+        });
 
         result.addChild(new Spacer(1));
         result.addChild(command);
